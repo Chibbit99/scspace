@@ -590,14 +590,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   // Header video: it plays through once when the page first loads on Home
   // and then rests on its last frame. Switching pages parks it, paused, on
-  // a still frame for that page: scFlow at 0:00, scLearn at 1.28s, and
+  // a still frame for that page: scFlow at 0:00, scLearn at 01:28 (SS:FF), and
   // scTerra (like Home at rest) on the last frame.
   const video = document.querySelector('.header-video');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let playedOnce = false;
   let currentId = views[0].id;
   let pendingTime = null; // a frame to park on once the metadata is ready
-  const frameFor = id => id === 'scflow' ? 0 : id === 'sclearn' ? 1.28 : 'end';
+  // scLearn parks on timecode 01:28 (SS:FF) — frame 58 of this 30 fps clip.
+  // 1.95s is the middle of that frame's interval, so the seek lands on
+  // frame 58 itself rather than on its boundary with frame 57.
+  const frameFor = id => id === 'scflow' ? 0 : id === 'sclearn' ? 1.95 : 'end';
   const parkAt = time => {
     if (!video) return;
     video.pause();
