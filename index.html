@@ -180,9 +180,13 @@ p{margin:0;max-width:60ch}
 h1:focus{outline:none}
 a.sc-btn{text-decoration:none}
 
-.page{display:flex;min-height:100vh}
-.sc-sidebar{flex:none}
-main{flex:1;min-width:0;max-width:1240px;box-sizing:border-box;padding:var(--sc-space-8)}
+/* Horizontal navbar across the top, sticky so the links stay reachable;
+   the main column is centred below it. */
+.sc-navbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:var(--sc-space-1);box-sizing:border-box;padding:var(--sc-space-3) var(--sc-space-6);background:var(--sc-sidebar);border-bottom:1px solid var(--sc-track);border-bottom:1px solid color-mix(in srgb,var(--sc-ink) 10%,transparent)}
+.sc-navbar__app{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:21px;line-height:26px;font-weight:600;letter-spacing:-.02em}
+.sc-navbar .sc-nav-item[aria-current=page]{height:36px}
+.sc-navbar__sep{flex:none;width:1px;height:24px;margin:0 var(--sc-space-2);background:var(--sc-track);background:color-mix(in srgb,var(--sc-ink) 16%,transparent)}
+main{max-width:1240px;margin:0 auto;box-sizing:border-box;padding:var(--sc-space-8)}
 
 /* Header: final.mp4 plays inside it at the top of the main column, with the
    current page's title overlaid on the clip; the page content sits below
@@ -247,10 +251,8 @@ main{flex:1;min-width:0;max-width:1240px;box-sizing:border-box;padding:var(--sc-
 .find{display:flex;flex-wrap:wrap;gap:0 var(--sc-space-12);margin-top:var(--sc-space-2)}
 .find>li{flex:1 1 280px;padding:0}
 @media (max-width:820px){
-  .page{flex-direction:column}
-  .sc-sidebar{width:auto;flex-flow:row wrap;align-items:center;gap:var(--sc-space-1);padding:var(--sc-space-4) var(--sc-space-3)}
-  .sc-sidebar__app{flex:1 0 100%;box-sizing:border-box;padding-bottom:var(--sc-space-2)}
-  .sc-nav-label{display:none}
+  .sc-navbar{flex-wrap:wrap;padding:var(--sc-space-3) var(--sc-space-4)}
+  .sc-navbar__sep{display:none}
 }
 @media (max-width:480px){
   main{padding:var(--sc-space-6) var(--sc-space-4)}
@@ -366,19 +368,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <g id="globe"><circle cx="200" cy="310" r="300"/><path d="M205 316 201 300 189 316 185 300 218 300 203 332 186 332 173 316 219 332 169 299 223 283 234 299 170 332 238 315 157 315 239 282 153 298 154 331 250 298 254 314 251 330 235 267 192 252 208 252 141 313 255 281 224 251 137 296 138 329 265 296 251 265 269 312 267 329 240 250 126 311 181 236 271 279 122 294 122 327 267 263 165 235 144 248 256 248 283 326 285 310 246 234 110 309 187 220 219 220 286 277 107 325 111 276 171 219 282 261 106 292 272 246 235 219 296 291 298 324 261 232 155 218 133 231 201 205 95 306 108 259 251 217 185 205 218 205 302 274 92 322 92 289 297 258 96 273 169 204 234 204 311 288 313 321 153 202 249 202 93 256 200 190 80 303 184 190 216 190 124 214 316 270 302 241 77 319 292 227 312 255 168 189 232 189 77 286 81 270 138 200 325 285 265 200 328 318 329 301 152 187 248 187 331 333 66 299 109 211 67 333 199 175 215 175 182 175 122 198 330 267 316 237 63 315 306 223 280 197 326 251 296 209 231 174 63 282 67 266 136 185 264 185 89 222 339 281 343 297 247 172 95 207 108 194 53 329 52 295 197 161 213 161 295 194 121 182 279 182 320 219 49 311 70 233 330 233 310 206 344 263 339 247 230 160 262 170 50 278 54 262 75 218 353 277 357 293 245 158 94 190 150 157 107 178 293 178 39 325 309 190 39 291 277 167 205 147 189 147 333 215 323 202 57 229 343 229 35 307 357 258 222 146 352 242 261 155 37 273 62 213 365 272 238 145 369 288 157 144 291 163 307 174 26 320 27 286 322 185 275 152 106 162 204 134 253 142 336 197 346 210 23 302 188 133 220 133 356 224 142 141 370 253 172 132 365 237 381 300 236 131 378 267 305 159 382 283 268 139 289 148 320 169 156 130 93 158 14 315 334 180 251 129 196 121 348 192 11 297 358 205 11 331 212 120 367 218 180 120 381 248 376 232 282 135 393 295 302 144 389 262 317 154 393 278 396 311 266 125 332 164 244 117 2 310 346 175 -1 326 359 186 369 199 188 108 378 213 295 130 392 242 279 121 387 226 258 113 405 290 314 138 407 306 329 148 400 256 407 323 404 272 343 159 356 169 369 180 272 109 307 125 379 193 388 207 292 116 402 236 415 284 397 220 325 133 417 318 339 142 418 300 410 250 414 266 103 114 353 153 264 98 366 163 284 104 302 111 317 119 378 174 388 187 397 200 412 230 334 127 425 278 406 214 428 312 348 136 423 260 428 294 419 244 361 146 276 92 294 98 326 113 312 104 396 180 420 223 342 120 434 271 427 237 268 81 432 253 356 129 286 86 369 139 303 92 381 150 127 78 393 161 334 106 110 83 412 187 421 201 93 88 277 75 155 64 137 67 325 91 409 167 249 61 449 258 266 64 434 209 453 274 354 106 446 240 441 224 59 96 367 115 72 87 165 55 299 72 380 125 314 77 392 135 115 64 343 91 423 173 404 146 100 68 461 286 462 330 84 74 432 186 286 60 145 50 129 53 331 76 461 244 418 152 465 260 444 195 457 226 451 209 359 91 471 321 373 100 301 57 472 292 2 122 386 110 316 62 398 120 472 271 430 158 100 53 346 76 410 131 439 172 7 112 -23 146 84 58 -13 131 155 35 69 64 41 81 14 102 27 91 137 38 329 61 120 41 -32 152 469 229 422 137 -80 280 450 180 464 211 358 76 49 71 458 194 372 85 483 296 482 282 293 42 -84 320 386 95 -81 265 -11 119 -41 158 398 105 -85 304 310 47 -52 176 485 329 410 116 341 61 -4 109 93 44 442 156 77 50 -66 199 31 76 3 99 -50 165 16 87 421 122 101 37 -90 294 57 57 452 164 130 26 111 31 329 47 44 61"/></g>
 </defs></svg>
 
-<div class="page">
-
 <!-- To add an app: a link here, a row in the scSuite panel on Home, and its own section. -->
-<nav class="sc-sidebar" aria-label="scSpace">
-<div class="sc-sidebar__app"><svg class="sc-logo" aria-hidden="true"><use href="#logo-scspace"/></svg>scSpace</div>
+<nav class="sc-navbar" aria-label="scSpace">
+<div class="sc-navbar__app"><svg class="sc-logo" aria-hidden="true"><use href="#logo-scspace"/></svg>scSpace</div>
 <a class="sc-nav-item" href="#home">Home</a>
-<div class="sc-nav-label">scSuite</div>
+<span class="sc-navbar__sep" aria-hidden="true"></span>
 <a class="sc-nav-item" href="#scflow">scFlow</a>
 <a class="sc-nav-item" href="#sclearn">scLearn</a>
-<div class="sc-nav-label">scStudios</div>
+<span class="sc-navbar__sep" aria-hidden="true"></span>
 <a class="sc-nav-item" href="#scterra">scTerra</a>
 </nav>
 
+<div class="page">
 <main>
 
 <!-- Header: final.mp4 plays in it with the current page's title overlaid;
