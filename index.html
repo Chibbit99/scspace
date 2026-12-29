@@ -180,27 +180,23 @@ p{margin:0;max-width:60ch}
 h1:focus{outline:none}
 a.sc-btn{text-decoration:none}
 
-/* Background video (final.mp4): fixed full-viewport behind the page, under a
-   pale scrim so the light theme stays readable over the clip. The sidebar and
-   panels become frosted glass — translucent colour + backdrop blur — instead
-   of flat blocks on white, so the video shows through them softly. */
-.bg-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;background:#0b1020;transition:opacity .45s ease}
-.bg-video.is-loop-fade{opacity:0}
-.bg-scrim{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,255,255,.6) 45%,rgba(255,255,255,.7))}
-.page{display:flex;min-height:100vh;position:relative;z-index:1}
-.sc-sidebar{flex:none;background:var(--sc-sidebar);background:color-mix(in srgb,var(--sc-sidebar) 76%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border-right:1px solid color-mix(in srgb,var(--sc-ink) 10%,transparent)}
-/* Secondary text that sits directly on the scrimmed video (Find us, facts)
-   needs a darker value than --sc-ink-2 to keep its contrast over the clip.
-   Panels carry their own glass background, and the dark terra panels
-   redefine --sc-ink-2 for their subtree, so they are unaffected. */
-main{flex:1;min-width:0;max-width:1240px;box-sizing:border-box;padding:var(--sc-space-8);--sc-ink-2:#2b3a37}
-.sc-panel{background:var(--sc-panel);background:color-mix(in srgb,var(--sc-panel) 78%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid color-mix(in srgb,var(--sc-ink) 9%,transparent);box-shadow:0 12px 32px rgba(16,24,23,.08)}
-/* The dark scTerra panels get the same glass treatment through their own
-   --sc-panel value, just more opaque so the globe still reads against them. */
-.sc-panel.terra{background:var(--sc-panel);background:color-mix(in srgb,var(--sc-panel) 88%,transparent)}
-@media (max-width:820px){.sc-sidebar{border-right:0;border-bottom:1px solid color-mix(in srgb,var(--sc-ink) 10%,transparent)}}
-@media (prefers-reduced-motion:reduce){.bg-video{transition:none}}
-@media print{.bg-video,.bg-scrim{display:none}.sc-sidebar{background:var(--sc-sidebar)}.sc-panel{background:var(--sc-panel)}}
+.page{display:flex;min-height:100vh}
+.sc-sidebar{flex:none}
+main{flex:1;min-width:0;max-width:1240px;box-sizing:border-box;padding:var(--sc-space-8)}
+
+/* Header: final.mp4 plays inside it at the top of the main column, with the
+   current page's title overlaid on the clip; the page content sits below
+   the header on the normal page background. Text in the header flips to
+   light values through the tokens, so it reads over the dark clip and its
+   gradient scrim (darkest at the bottom left, where the titles sit). */
+.site-header{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(320px,52vh,520px);box-sizing:border-box;margin-bottom:var(--sc-space-8);padding:var(--sc-space-8);border-radius:var(--sc-radius-panel);color:#fff;--sc-ink-2:#c9d6d3;--sc-logo:#ffffff;--sc-accent-ink:#8ad5d7}
+.header-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background:#0b1020;transition:opacity .45s ease}
+.header-video.is-loop-fade{opacity:0}
+.header-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,11,18,.38),rgba(7,11,18,.1) 34%,rgba(7,11,18,.62) 78%,rgba(7,11,18,.8)),linear-gradient(90deg,rgba(7,11,18,.55),rgba(7,11,18,.05) 62%)}
+.view-head{position:relative}
+@media (max-width:480px){.site-header{padding:var(--sc-space-6) var(--sc-space-4)}}
+@media (prefers-reduced-motion:reduce){.header-video{transition:none}}
+@media print{.header-video,.header-scrim{display:none}.site-header{min-height:0;color:var(--sc-ink);--sc-ink-2:#56625f;--sc-logo:#1b7479;--sc-accent-ink:#12656a}}
 .view{display:flex;flex-direction:column;gap:var(--sc-space-6)}
 .view:not([hidden])~.view:not([hidden]){margin-top:var(--sc-space-12)}
 .quiet{color:var(--sc-ink-2)}
@@ -361,14 +357,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </head>
 <body class="sc-app">
 
-<!-- Background video: final.mp4 on the site root, under the scrim. Decorative
-     only, so it is hidden from assistive tech and never focusable, and it is
-     muted with no controls. The poster covers the wait for the first frame. -->
-<video class="bg-video" autoplay muted loop playsinline preload="auto" poster="final-poster.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture>
-<source src="final.mp4" type="video/mp4">
-</video>
-<div class="bg-scrim" aria-hidden="true"></div>
-
 <!-- Logos copied from logos.svg, then scTerra's globe: drawn once, used twice. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="logo-scspace" viewBox="0 0 96 96"><path fill="var(--sc-logo,#1b7479)" d="M6 0L79 0A11 11 0 0 1 90 11L90 12A11 11 0 0 1 79 23L35 23A6 6 0 0 0 29 29L29 47A11 11 0 0 1 18 58L17 58A11 11 0 0 1 6 47Z"/><path fill="var(--sc-logo,#1b7479)" d="M90 85A11 11 0 0 1 79 96L17 96A11 11 0 0 1 6 85L6 84A11 11 0 0 1 17 73L61 73A6 6 0 0 0 67 67L67 49A11 11 0 0 1 78 38L79 38A11 11 0 0 1 90 49Z"/><path fill="var(--sc-logo-tile,#6cc5c8)" d="M35.5 35.5H51.5A9 9 0 0 1 60.5 44.5V51.5A9 9 0 0 1 51.5 60.5H44.5A9 9 0 0 1 35.5 51.5V35.5Z"/></symbol>
@@ -393,8 +381,44 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 <main>
 
-<section class="view" id="home" aria-labelledby="home-title">
+<!-- Header: final.mp4 plays in it with the current page's title overlaid;
+     the page content sits below it. Decorative video only, so it is hidden
+     from assistive tech and never focusable, muted with no controls; the
+     poster covers the wait for the first frame. -->
+<header class="site-header">
+<video class="header-video" autoplay muted loop playsinline preload="auto" poster="final-poster.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+<source src="final.mp4" type="video/mp4">
+</video>
+<div class="header-scrim" aria-hidden="true"></div>
+
+<div class="view-head" data-view="home">
 <h1 class="hero" id="home-title" tabindex="-1">Apps and a browser <span class="keep">made by <a class="sc-link" href="https://alex.scspace.app">Alex</a></span> <span class="keep">and <a class="sc-link" href="https://chibbit.scspace.app">Nathan</a></span></h1>
+</div>
+
+<div class="view-head" data-view="scflow">
+<div class="bar">
+<div><div class="title"><svg class="sc-logo" aria-hidden="true"><use href="#logo-scflow"/></svg><h1 id="scflow-title" tabindex="-1">scFlow</h1><span class="quiet">In beta</span></div><p>A planner that keeps your tasks, your time and your habits in one place.</p></div>
+<a class="sc-btn sc-btn--primary" href="https://flow.scspace.app">Open scFlow</a>
+</div>
+</div>
+
+<div class="view-head" data-view="sclearn">
+<div class="bar">
+<div><div class="title"><svg class="sc-logo" aria-hidden="true"><use href="#logo-sclearn"/></svg><h1 id="sclearn-title" tabindex="-1">scLearn</h1><span class="quiet">In beta</span></div><p>Short courses you take at your own pace.</p></div>
+<a class="sc-btn sc-btn--primary" href="https://learn.scspace.app">Open scLearn</a>
+</div>
+</div>
+
+<div class="view-head" data-view="scterra">
+<div class="bar">
+<div><h1 class="title" id="scterra-title" tabindex="-1">scTerra</h1><p>A browser for Linux, Windows and macOS, with AI built in.</p></div>
+<div class="actions"><a class="sc-btn sc-btn--primary" href="https://terra.scspace.app/downloads">Download scTerra</a><a class="sc-btn" href="https://terra.scspace.app">Visit scTerra’s site</a></div>
+</div>
+</div>
+
+</header>
+
+<section class="view" id="home" aria-labelledby="home-title">
 
 <div class="cols">
 <section class="sc-panel sc-panel--list tall wide" aria-labelledby="suite-title">
@@ -426,10 +450,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </section>
 
 <section class="view" id="scflow" aria-labelledby="scflow-title">
-<div class="bar">
-<div><div class="title"><svg class="sc-logo" aria-hidden="true"><use href="#logo-scflow"/></svg><h1 id="scflow-title" tabindex="-1">scFlow</h1><span class="quiet">In beta</span></div><p>A planner that keeps your tasks, your time and your habits in one place.</p></div>
-<a class="sc-btn sc-btn--primary" href="https://flow.scspace.app">Open scFlow</a>
-</div>
 <section class="sc-panel" aria-labelledby="flow-line">
 <h2 id="flow-line">Add a task in one line</h2>
 <dl class="typed">
@@ -484,10 +504,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </section>
 
 <section class="view" id="sclearn" aria-labelledby="sclearn-title">
-<div class="bar">
-<div><div class="title"><svg class="sc-logo" aria-hidden="true"><use href="#logo-sclearn"/></svg><h1 id="sclearn-title" tabindex="-1">scLearn</h1><span class="quiet">In beta</span></div><p>Short courses you take at your own pace.</p></div>
-<a class="sc-btn sc-btn--primary" href="https://learn.scspace.app">Open scLearn</a>
-</div>
 <section class="sc-panel" aria-label="How a course works">
 <ol class="stages">
 <li><div class="sc-steps" aria-hidden="true"><span class="is-done"></span><span></span><span></span><span></span></div><span class="sc-row__title">Unlock</span><span class="sc-row__meta">Enter the access code from your teacher</span></li>
@@ -513,10 +529,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </section>
 
 <section class="view" id="scterra" aria-labelledby="scterra-title">
-<div class="bar">
-<div><h1 class="title" id="scterra-title" tabindex="-1">scTerra</h1><p>A browser for Linux, Windows and macOS, with AI built in.</p></div>
-<div class="actions"><a class="sc-btn sc-btn--primary" href="https://terra.scspace.app/downloads">Download scTerra</a><a class="sc-btn" href="https://terra.scspace.app">Visit scTerra’s site</a></div>
-</div>
 <section class="sc-panel terra" data-theme="dark" aria-labelledby="terra-line">
 <h2 id="terra-line">Ask the page you’re on</h2>
 <p>The assistant can read the page in front of you and your other tabs, search the web, and show you where each answer came from.</p>
@@ -571,20 +583,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </div>
 
 <script>
-// Shows one section at a time, picked by the link (#scflow, #sclearn, #scterra). Without JavaScript, every section shows.
+// Shows one section at a time, picked by the link (#scflow, #sclearn, #scterra), with the matching title in the header. Without JavaScript, every section shows.
 {
   const views = [...document.querySelectorAll('.view')];
+  const heads = [...document.querySelectorAll('.view-head')];
   const links = [...document.querySelectorAll('.sc-nav-item')];
   const show = moved => {
     const view = views.find(v => '#' + v.id === location.hash.toLowerCase()) || views[0];
     for (const v of views) v.hidden = v !== view;
+    for (const h of heads) h.hidden = h.dataset.view !== view.id;
     for (const a of links) {
       if (a.hash === '#' + view.id) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     }
-    const title = view.querySelector('h1');
+    const title = view.querySelector('h1') || heads.find(h => h.dataset.view === view.id)?.querySelector('h1');
     document.title = view === views[0] ? 'scSpace' : title.textContent + ' | scSpace';
-    if (moved) title.focus({ preventScroll: true });
+    if (moved && title) title.focus({ preventScroll: true });
     scrollTo(0, 0);
   };
   addEventListener('hashchange', () => show(true));
@@ -593,11 +607,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </script>
 
 <script>
-// Background video: hold a still frame instead of playing it when the visitor
+// Header video: hold a still frame instead of playing it when the visitor
 // prefers reduced motion, and fade through the loop point — the clip cuts
 // from the galaxy back to its opening frame.
 {
-  const video = document.querySelector('.bg-video');
+  const video = document.querySelector('.header-video');
   if (video) {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const holdStill = () => {
